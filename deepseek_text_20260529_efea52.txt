@@ -1,0 +1,148 @@
+MASTER PROMPT: MERN SYSTEM WITH REPORT, FOOTER, FULL TXT DOCUMENTATION, RWANDAN PHONE VALIDATION, AUTO-INCREMENT IDs & CROSS-TABLE AUTO-SELECTION
+
+You are an elite full-stack architect. Build a **complete MERN stack application** that is:
+- Visually stunning (primary colors: black #000000, orange #F97316)
+- Fully responsive (mobile-first)
+- User-friendly (toasts, skeletons, inline validation)
+- Secure and validated (client + server)
+- Packed with at least 3 special "sweet" features (e.g., real-time updates, gamification, drag-and-drop, mock AI, charts, voice input)
+- **Includes a dedicated REPORT section** (data summary, charts, or statistics)
+- **Includes a footer** (with links, copyright, theme toggle, and sweet branding)
+
+Then, output **everything** inside a single, beautifully formatted `.txt` file containing: full backend code, full frontend code, setup instructions, README, and special features documentation.
+
+---
+
+## 🧾 REPORT SECTION (Mandatory)
+
+Build a **Report** page or component (accessible from the navbar) that shows meaningful analytics from the user's data. Examples:
+- **Total items created, total upvotes, average sweetness score**
+- **Bar chart or line chart** (using Chart.js or Recharts) showing activity over the last 7 days
+- **Top 3 most popular items** (by upvotes or views)
+- **A "productivity report"** if it's a task manager – completed vs pending
+- **A sweet streak counter** (days in a row the user added an idea)
+
+The report must:
+- Be visually consistent (black/orange theme, rounded cards)
+- Update dynamically as data changes (real-time if using Socket.IO, or refetch on page load)
+- Include a "Download as PDF" or "Copy report summary" button (optional but sweet)
+- Display a friendly empty state if no data exists
+
+---
+
+## 🦶 FOOTER (Mandatory)
+
+Create a **sticky footer** that appears on all pages (including the report page). The footer must include:
+- **App name & tagline** (e.g., "SweetIdeas – Your daily dose of creativity")
+- **Social media icons** (fontawesome or lucide-react – placeholder links)
+- **A theme toggle** (dark/light mode switcher, preserving black/orange)
+- **Quick links:** Home, Report, About (or just Home/Report)
+- **Copyright line** with current year (auto-updates)
+- **Sweet extra:** A small orange animated "🍬" or "🍊" that bounces on hover
+
+The footer must be responsive: stack vertically on mobile, row on desktop.
+
+---
+
+## 🎨 DESIGN & UX (Black + Orange – "Sweet" Vibe)
+
+- Background: off-white `#FFF9F0` (light) / `#121212` (dark)
+- Primary buttons: orange gradient (`from-orange-500 to-orange-600`), black text on light orange, white text on dark orange
+- Cards: black border on hover, orange shadow, 16px radius
+- Inputs: focus ring orange, black background for dark mode
+- Animations: smooth page transitions, hover scale on cards, confetti on milestone (e.g., first item created today)
+- Loading skeletons, toast notifications (React Hot Toast)
+
+---
+
+## ✅ VALIDATIONS (Client + Server)
+
+**Client (React Hook Form + Zod)**
+- Validate required fields, email, password strength, min/max length.
+- Show real‑time inline errors in orange.
+- **ADDITIONAL VALIDATION: Rwandan phone number** – Must match format: starts with +2507 or 07 followed by 8 digits (total 12 or 10 digits). Example: +250788123456 or 0788123456.
+
+**Server (Joi or Zod)**
+- Validate all incoming requests.
+- Sanitize HTML, trim strings.
+- Return consistent `{ success, message, data }` structure.
+- **Server-side Rwandan phone number validation** with clear error message.
+
+---
+
+## 🔢 AUTO-INCREMENT IDs (Mandatory)
+
+- For the main entity (e.g., ideas, tasks, products), use an **auto-incrementing numeric ID** (in addition to MongoDB's `_id`).
+- The auto-increment ID must be unique, never repeated, and generated automatically on creation.
+- Use a separate counters collection (Mongoose `Counter` model) to track the last used number.
+- This ID should be displayed in list views and detail pages to help users reference items easily (reduces mistaking fields).
+
+---
+
+## 🔄 CROSS-TABLE AUTO-SELECTION (Mandatory)
+
+When a user selects a form type or a related entity (e.g., a "template" for an idea, or a "category" for a product), the system must **automatically populate relevant fields from another table** if those fields are required or commonly used.
+
+**Example scenario:**
+- The user chooses a "Template" (e.g., "Marketing Idea").
+- The system auto-fills the "description" field with a default structure, pre-selects certain tags, or sets a default "sweetnessScore".
+- The user can still override the auto-filled values.
+
+**Implementation requirements:**
+- On the frontend, when a dropdown/select changes, fetch data from the backend (e.g., `/api/templates/:id`) and populate form fields accordingly.
+- On the backend, provide endpoints to fetch template details, including the fields to be auto-filled.
+- This reduces complexity, prevents user mistakes, and makes the form user-friendly.
+- Ensure the auto-selection works for **edit forms** as well (pre-fill based on existing linked data).
+
+---
+
+## ⚙️ BACKEND SPECS (Node/Express/MongoDB)
+
+- MVC structure with `/models`, `/controllers`, `/routes`, `/middleware`, `/utils`
+- Mongoose schemas: include timestamps, virtuals for report stats
+- JWT authentication (optional but good for user‑specific reports)
+- Socket.IO for real‑time features (if chosen)
+- REST endpoints (adjust to your special features):
+  - CRUD for items (e.g., ideas/tasks)
+  - `GET /api/report/stats` – aggregated stats for the report page
+  - `POST /api/items/:id/upvote`
+  - `GET /api/leaderboard`
+  - `GET /api/templates/:id` – for auto-selection data
+  - `GET /api/items/next-id` – (optional) to preview next auto-increment ID
+- **Auto-increment logic** in the pre-save middleware of the main model.
+
+---
+
+## ⚛️ FRONTEND SPECS (React + Tailwind + Framer Motion)
+
+- Vite as build tool
+- Pages: Home (list), Create/Edit, Detail, **Report**, NotFound
+- Components: Navbar, Footer, ItemCard, SweetLoader, Toast, ThemeToggle, **ReportChart**, **StatsCard**, AI_SweetenButton (optional), **TemplateSelector** (for auto-selection)
+- Hooks: useSocket, useAuth, useDarkMode, useReportData, **useTemplateAutofill**
+- Services: axios instance, API calls, socket client
+- **Auto-selection implementation**:
+  - When a template dropdown changes, call `fetchTemplate(templateId)` and populate form state using `setValue` from `react-hook-form`.
+  - Show a toast notification: "Template applied – you can still edit fields."
+- **Rwandan phone input** with mask (e.g., using `react-phone-number-input` or custom pattern) and real-time validation.
+
+---
+
+## 🍬 ADDITIONAL SWEET FEATURES (at least 3)
+
+- **Real-time upvote counter** (Socket.IO)
+- **Streak gamification** – bonus points for consecutive days of adding an item
+- **Mock AI Sweeten Button** – click to auto-improve description text using a frontend Markov chain or random thesaurus (no external API required)
+
+---
+
+## 📄 OUTPUT FORMAT – ONE SINGLE .TXT FILE
+
+Structure your answer as a single `.txt` file with the following sections:
+
+1. SETUP INSTRUCTIONS (including MongoDB, env vars, installation steps)
+2. BACKEND CODE (full code for server.js, all models, controllers, routes, middleware, socket, validation)
+3. FRONTEND CODE (full code for App.jsx, all pages, components, hooks, services, Tailwind config, index.css)
+4. FEATURES DOCUMENTATION (explain the 3 sweet features, report, footer, auto-increment, Rwandan validation, cross-table auto-selection)
+5. README & DEPLOYMENT NOTES
+
+Ensure the code is complete, runnable, and follows all the constraints above. Do not omit any required part.
