@@ -1,0 +1,144 @@
+MASTER PROMPT: SIMPLE MERN SYSTEM WITH REPORT, FOOTER, BASIC DOCUMENTATION, RWANDAN PHONE VALIDATION, AUTO-INCREMENT IDs & CROSS-TABLE AUTO-SELECTION
+
+You are a helpful full-stack developer. Build a **complete but SIMPLE MERN stack application** that is:
+- Visually attractive (use any pleasant colors; avoid complex gradients)
+- Fully responsive (mobile-first, works on all devices)
+- User-friendly (basic alerts or simple toasts, no skeletons required)
+- Secure with basic validation (client + server)
+- Packed with at least 2 simple "sweet" features (e.g., confetti on add, a fun animation, a simple chart, or a mock AI suggestion)
+- **Includes a dedicated REPORT section** (simple data summary, e.g., total items, maybe a basic bar chart)
+- **Includes a footer** (with copyright and simple links)
+
+Then, output **everything** inside a single, beautifully formatted `.pdf` file containing: full backend code, full frontend code, setup instructions, README, and features documentation.
+
+---
+
+## 🧾 REPORT SECTION (Mandatory but Simple)
+
+Build a **Report** page or component (accessible from the navbar) that shows basic analytics from the user's data. Keep it simple:
+- **Total items created** and **total upvotes** (or similar)
+- **A simple bar chart** (use a basic charting library like Recharts or Chart.js) showing activity over the last 7 days
+- **Top 3 most popular items** (by upvotes)
+- **A friendly empty state** if no data exists
+
+The report must:
+- Have consistent styling (rounded cards, pleasant colors)
+- Update on page load (no real-time needed)
+- Include a "Download as PDF" or "Copy summary" button (simple implementation, optional but nice)
+
+---
+
+## 🦶 FOOTER (Mandatory)
+
+Create a **static footer** that appears on all pages. The footer must include:
+- **App name & tagline** (e.g., "SimpleIdeas – Share your creativity")
+- **Quick links:** Home, Report, About
+- **Copyright line** with current year (auto-updates via JavaScript)
+- **Sweet extra:** A small animated emoji (e.g., "🍬" or "✨") that changes color on hover
+
+The footer must be responsive: stack vertically on mobile, row on desktop.
+
+---
+
+## 🎨 DESIGN & UX (Simple, Attractive, Flexible Colors)
+
+- Use any pleasant color scheme (no restrictions on black/orange only). Suggested: soft pastels, modern light/dark mode optional but not required.
+- Primary buttons: rounded, with hover effect.
+- Cards: subtle border, rounded corners, hover shadow.
+- Inputs: clear focus state.
+- Loading states: simple "Loading..." text (no skeletons required).
+- Notifications: simple browser alert or basic toast (e.g., `alert()` is acceptable for simplicity).
+
+---
+
+## ✅ VALIDATIONS (Client + Server, Basic)
+
+**Client (React, plain state or simple React Hook Form)**
+- Validate required fields, email format, password length (min 3 chars).
+- Show basic inline error messages (e.g., red text under the input).
+- **ADDITIONAL VALIDATION: Rwandan phone number** – Must match format: starts with +2507 or 07 followed by 8 digits (total 12 or 10 digits). Example: +250788123456 or 0788123456.
+
+**Server (Express-validator or Joi)**
+- Validate all incoming requests.
+- Return consistent `{ success, message, data }` structure.
+- **Server-side Rwandan phone number validation** with clear error message.
+
+---
+
+## 🔢 AUTO-INCREMENT IDs (Mandatory but Simple)
+
+- For the main entity (e.g., ideas, tasks, products), use an **auto-incrementing numeric ID** (in addition to MongoDB's `_id`).
+- The auto-increment ID must be unique, never repeated, and generated automatically on creation.
+- Use a simple counters collection (Mongoose `Counter` model) to track the last used number.
+- This ID should be displayed in list views.
+
+---
+
+## 🔄 CROSS-TABLE AUTO-SELECTION (Mandatory but Basic)
+
+When a user selects a form type or a related entity (e.g., a "template" for an idea), the system must **automatically populate relevant fields from another table** if those fields are required or commonly used.
+
+**Simple example scenario:**
+- The user chooses a "Template" (e.g., "Marketing Idea").
+- The system auto-fills the "description" field with a default structure, or pre-selects certain tags.
+- The user can still override the auto-filled values.
+
+**Implementation requirements (keep simple):**
+- On the frontend, when a dropdown/select changes, fetch data from the backend (e.g., `/api/templates/:id`) and populate form fields.
+- On the backend, provide endpoints to fetch template details, including the fields to be auto-filled.
+- Works for **create form** only (edit is optional).
+
+---
+
+## ⚙️ BACKEND SPECS (Simple Node/Express/MongoDB)
+
+- Basic structure: `/models`, `/controllers`, `/routes`
+- Mongoose schemas: include timestamps
+- REST endpoints:
+  - CRUD for items (e.g., ideas/tasks)
+  - `GET /api/report/stats` – aggregated stats for the report page
+  - `POST /api/items/:id/upvote`
+  - `GET /api/templates/:id` – for auto-selection data
+- **Auto-increment logic** in the pre-save middleware of the main model.
+
+---
+
+## ⚛️ FRONTEND SPECS (Simple React + Tailwind or plain CSS)
+
+- Vite as build tool
+- Pages: Home (list), Create/Edit, Detail, **Report**, NotFound
+- Components: Navbar, Footer, ItemCard, TemplateSelector (for auto-selection)
+- State: plain `useState` and `useEffect` (no complex hooks required)
+- Services: axios instance, API calls
+- **Auto-selection implementation**:
+  - When a template dropdown changes, call `fetchTemplate(templateId)` and populate form state.
+  - Show a simple alert: "Template applied – you can still edit fields."
+- **Rwandan phone input** with simple regex validation and error message.
+
+---
+
+## 🍬 ADDITIONAL SWEET FEATURES (at least 2 simple ones)
+
+- **Simple confetti on creating first item of the day** (using canvas-confetti)
+- **Mock AI Sweeten Button** – click to auto-improve description text using a frontend array of adjectives (no external API)
+- (Third one optional for extra sweetness, but at least 2 required)
+
+---
+
+## 📄 OUTPUT FORMAT – ONE SINGLE .TXT FILE
+
+Structure your answer as a single `.pdf` file with the following sections:
+
+1. SETUP INSTRUCTIONS (including MongoDB, env vars, installation steps)
+2. BACKEND CODE (full code for server.js, all models, controllers, routes, validation)
+3. FRONTEND CODE (full code for App.jsx, all pages, components, services, Tailwind config if used, index.css)
+4. FEATURES DOCUMENTATION (explain the sweet features, report, footer, auto-increment, Rwandan validation, cross-table auto-selection)
+5. README & DEPLOYMENT NOTES
+
+Ensure the code is complete, runnable, and follows all the constraints above. Do not omit any required part.
+
+---
+
+## ADDITIONAL INSTRUCTION FROM USER:
+
+Make sure the code is beginner-friendly without any unnecessary complexities. Do not enforce black and orange as primary colors – any attractive and matching colors are allowed. Also, include the original request as part of the prompt and ensure all guidelines are followed.
