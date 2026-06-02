@@ -1,0 +1,372 @@
+====================================================================================================
+                    UNIVERSAL MASTER PROMPT - COMPLETE MERN STACK APPLICATION
+====================================================================================================
+Version: 2.0 | Type: GENERIC & REUSABLE FOR ANY PROJECT | NO CODE, ONLY REQUIREMENTS
+Primary Colors: ORANGE (#FF6B00 or #F97316) and BLACK (#000000 or #1A1A1A)
+====================================================================================================
+
+You are a helpful full-stack developer. Build a complete MERN stack application that follows ALL requirements below. The application must be GENERIC and reusable for ANY domain (tasks, products, ideas, employees, etc.). Do not hardcode specific entities like departments or salaries.
+
+PRIMARY COLOR SCHEME: Orange (#F97316) and Black (#1A1A1A) with white/gray accents.
+
+====================================================================================================
+1. LANDING PAGE (MANDATORY)
+====================================================================================================
+
+Create a beautiful LANDING PAGE that is the first thing users see when visiting the application. The landing page must be accessible at the root route "/" and must NOT require authentication.
+
+1.1. Landing Page Sections:
+- Hero Section: Large title, tagline, description of the app, and two CTAs (Get Started - leads to login/register, Learn More - scrolls to features)
+
+- Features Section: At least 3 cards showing key features of the application with icons and descriptions
+
+- How It Works Section: 3 simple steps explaining how to use the application
+
+- Testimonials Section: At least 2 dummy testimonials from "happy users"
+
+- Stats Section: Animated counters showing (Total Users, Items Created, Happy Customers) - use mock numbers
+
+- Call to Action Section: Encourages users to sign up, with a prominent orange button
+
+- Footer: Same as required footer (appears on landing page too)
+
+1.2. Landing Page Design Requirements:
+- Must use Orange (#F97316) as primary accent color for buttons, hover effects, and highlights
+- Must use Black (#1A1A1A) for backgrounds, headers, or cards
+- Fully responsive (mobile-first)
+- Smooth scroll navigation
+- Sticky navbar that changes background on scroll
+- Orange/Black gradient accents where appropriate
+
+1.3. Navbar on Landing Page:
+- Logo with app name (orange)
+- Navigation links: Home, Features, How It Works, Login, Register
+- Login and Register buttons (orange outline and orange solid)
+
+====================================================================================================
+2. BACKEND REQUIREMENTS
+====================================================================================================
+
+2.1. ES Modules ONLY
+- package.json must have "type": "module"
+- Use import/export syntax throughout
+- NO require() or module.exports
+
+2.2. Security Middlewares (ALL required)
+- helmet
+- express-rate-limit (100 requests per 15 minutes per IP)
+- xss-clean
+- hpp
+- cors (with origin restriction, no wildcard)
+- express-mongo-sanitize
+- compression
+- cookie-parser
+
+2.3. Try/Catch/Finally Blocks
+- Every async operation in controllers MUST use try/catch/finally
+- Finally block for logging or cleanup
+
+2.4. JWT Token-Based Authentication
+- User registration (username, email, password, phone - Rwandan format)
+- Password hashing with bcrypt
+- Login endpoint returns JWT token (expires in 7 days)
+- Protect middleware for routes
+- Current user endpoint
+
+2.5. Validation
+- Express-validator or Joi on server
+- Consistent response format: { success: boolean, message: string, data: any }
+- Rwandan phone number validation (format: +2507XXXXXXXX or 07XXXXXXXX)
+
+2.6. Database
+- MongoDB with Mongoose
+- Models: User, Item (main entity), Counter, Template
+
+2.7. API Endpoints Required
+- CRUD for main entity (GET all, GET one, POST, PUT, DELETE)
+- POST /api/items/:id/upvote
+- GET /api/report/stats
+- GET /api/reports/pdf?startDate=&endDate=
+- GET /api/templates/:id
+- Auth endpoints (register, login, me)
+
+2.8. Auto-Increment IDs
+- Main entity must have auto-incrementing numeric ID
+- Use Counter collection to track sequence
+
+====================================================================================================
+3. FRONTEND REQUIREMENTS
+====================================================================================================
+
+3.1. Tech Stack
+- React with Vite
+- Tailwind CSS
+- React Router DOM
+- Axios
+- React Icons and Lucide React (NO emoji/unicode icons)
+
+3.2. Primary Color Specifications
+- Primary: Orange (#F97316)
+- Secondary: Black (#1A1A1A)
+- Background: White or Light Gray (#F9FAFB)
+- Text: Black on light backgrounds, White on dark backgrounds
+- Buttons: Orange background with white text, hover: darker orange
+- Borders: Black or light gray
+- Cards: White background with black border, hover: orange shadow
+
+3.3. Pages Required
+- Landing Page (/) - NO authentication required
+- Login (/login)
+- Register (/register)
+- Home / Dashboard (/home) - Protected, list view with CRUD
+- Create / Edit Item (/create, /edit/:id)
+- Item Detail (/item/:id)
+- Report (/report) - with chart and stats
+- Daily PDF Report (/daily-report) - date range selector + download button
+- About (/about)
+- NotFound (/notfound)
+
+3.4. Components Required
+- Navbar (changes style on landing vs dashboard, auth links)
+- Footer (copyright, quick links, animated emoji that changes on hover)
+- HeroSection (for landing page)
+- FeaturesSection (for landing page)
+- HowItWorksSection (for landing page)
+- TestimonialsSection (for landing page)
+- StatsSection (animated counters)
+- CTASection (call to action)
+- ItemCard
+- TemplateSelector (for cross-table auto-selection)
+- PDFDownloadButton
+- LoadingSpinner (simple text)
+- OrangeButton (reusable button component)
+
+3.5. State Management
+- Plain useState and useEffect
+- Context API for auth state
+
+3.6. API Integration
+- Axios instance with base URL
+- Interceptors for token attachment
+
+3.7. Try/Catch/Finally on Frontend
+- All API calls must use try/catch/finally
+- Finally block to setLoading(false)
+
+3.8. Cross-Table Auto-Selection
+- When dropdown changes, fetch template data from backend
+- Auto-populate form fields
+- User can override
+- Show alert: "Template applied - you can still edit"
+
+====================================================================================================
+4. REPORT SECTION
+====================================================================================================
+
+4.1. Statistics Display
+- Total items created
+- Total upvotes (or similar engagement metric)
+- Simple bar chart showing activity over last 7 days (use Recharts or Chart.js)
+- Top 3 most popular items by upvotes
+- Friendly empty state when no data
+
+4.2. PDF Report Feature
+- Date range picker (start date, end date)
+- Download PDF button
+- PDF must include: header with title/date, summary statistics, detailed data table, footer
+
+====================================================================================================
+5. FOOTER REQUIREMENTS
+====================================================================================================
+
+- App name and tagline
+- Quick links: Home, Report, About, Landing
+- Copyright line with auto-updating current year (JavaScript)
+- Animated emoji (🍬 or ✨) that changes color or scale on hover
+- Orange accent on hover for links
+- Responsive: column on mobile, row on desktop
+- Appears on all pages (including landing page)
+
+====================================================================================================
+6. SWEET FEATURES (At least 2)
+====================================================================================================
+
+6.1. Confetti Effect
+- Trigger canvas-confetti when user creates first item of the day
+
+6.2. Mock AI Sweeten Button
+- Button that "improves" description text
+- Uses frontend array of adjectives (no external API)
+- Example: "Great idea" -> "Absolutely brilliant and innovative idea"
+
+====================================================================================================
+7. VALIDATION REQUIREMENTS
+====================================================================================================
+
+7.1. Client-Side (React)
+- Required fields
+- Email format
+- Password length (min 3-6 chars)
+- Rwandan phone number format
+
+7.2. Server-Side (Express-validator)
+- Same validations as client
+- Unique email/username check
+- Return proper error messages
+
+7.3. Rwandan Phone Number Format
+- Accepts: +2507XXXXXXXX (12 digits total)
+- Accepts: 07XXXXXXXX (10 digits total)
+- After prefix: exactly 8 digits
+- Example valid: +250788123456 or 0788123456
+
+====================================================================================================
+8. DESIGN & UX REQUIREMENTS (Orange & Black Theme)
+====================================================================================================
+
+- PRIMARY COLOR: Orange (#F97316) - used for buttons, links, icons, highlights, active states
+- SECONDARY COLOR: Black (#1A1A1A) - used for headers, footer background, card borders
+- BACKGROUND: White (#FFFFFF) or Light Gray (#F9FAFB)
+- TEXT: Black on light backgrounds, White on orange/black backgrounds
+- Buttons: Orange background (#F97316) with white text, rounded-lg, hover:bg-orange-600
+- Outline buttons: Black border, black text, hover:bg-black hover:text-white
+- Cards: White background, black border (1px), rounded-xl, hover:shadow-orange/20 hover:shadow-lg
+- Inputs: Black border, focus:ring-2 focus:ring-orange-500
+- Navbar: White background with black text on dashboard, transparent on landing
+- Footer: Black background (#1A1A1A) with orange links on hover
+- Fully responsive (mobile-first)
+- Smooth transitions and animations
+
+====================================================================================================
+9. COLOR PALETTE SUMMARY
+====================================================================================================
+
+- Orange Primary: #F97316
+- Orange Dark: #EA580C
+- Orange Light: #FED7AA
+- Black Primary: #1A1A1A
+- Black Light: #374151
+- White: #FFFFFF
+- Gray Background: #F9FAFB
+- Gray Text: #6B7280
+
+====================================================================================================
+10. PROJECT STRUCTURE (Must follow this naming)
+====================================================================================================
+
+Folder name: FirstName_LastName_National_Practical_Exam_2025
+
+Inside:
+- backend/
+  - models/
+  - controllers/
+  - routes/
+  - middleware/
+  - utils/
+  - server.js
+  - .env
+  - package.json
+- frontend/
+  - src/
+    - components/
+      - layout/
+        - Navbar.jsx
+        - Footer.jsx
+      - landing/
+        - HeroSection.jsx
+        - FeaturesSection.jsx
+        - HowItWorksSection.jsx
+        - TestimonialsSection.jsx
+        - StatsSection.jsx
+        - CTASection.jsx
+      - common/
+        - OrangeButton.jsx
+        - ItemCard.jsx
+        - TemplateSelector.jsx
+        - PDFDownloadButton.jsx
+        - LoadingSpinner.jsx
+    - pages/
+      - LandingPage.jsx
+      - Login.jsx
+      - Register.jsx
+      - Dashboard.jsx
+      - CreateItem.jsx
+      - EditItem.jsx
+      - ItemDetail.jsx
+      - Report.jsx
+      - DailyReport.jsx
+      - About.jsx
+      - NotFound.jsx
+    - services/
+    - context/
+    - App.jsx
+    - main.jsx
+    - index.css
+  - index.html
+  - package.json
+  - vite.config.js
+  - tailwind.config.js
+- README.md
+
+====================================================================================================
+11. OUTPUT FORMAT
+====================================================================================================
+
+You must output a SINGLE .txt file containing:
+
+1. SETUP INSTRUCTIONS - Step-by-step installation guide
+2. BACKEND CODE - Complete code for every backend file
+3. FRONTEND CODE - Complete code for every frontend file (including ALL landing page components)
+4. FEATURES DOCUMENTATION - Explanation of all implemented features
+5. README & DEPLOYMENT NOTES - How to deploy the application
+
+The code must be COMPLETE, RUNNABLE, and use ORANGE and BLACK as primary colors.
+
+====================================================================================================
+12. ASSESSMENT CHECKLIST (All must be satisfied)
+====================================================================================================
+
+✓ Landing page with all sections (Hero, Features, How It Works, Testimonials, Stats, CTA)
+✓ Orange and Black color scheme throughout
+✓ Project folder named correctly
+✓ Node.js project created
+✓ Express.js installed
+✓ Cors installed
+✓ Nodemon installed
+✓ MongoDB installed and connected
+✓ React project created with Vite
+✓ React-router-dom installed
+✓ Axios installed
+✓ Database created
+✓ User model created
+✓ Main entity (Item) model created
+✓ All models with proper schema
+✓ Function components used
+✓ JSX used properly
+✓ Routes configured
+✓ Navigation between pages working
+✓ Tailwind CSS installed and configured
+✓ Flexbox/Grid used
+✓ Responsive design applied
+✓ Orange and Black colors used consistently
+✓ Hover states implemented
+✓ Focus states implemented
+✓ POST, GET, PUT, DELETE endpoints created
+✓ API integration with axios
+✓ Form validation on client and server
+✓ Duplicate data entry prevented
+✓ PDF report generated and downloadable
+✓ Report is complete and relevant
+✓ Security middlewares all implemented
+✓ ES Modules used (import/export)
+✓ Try/Catch/Finally in all async operations
+✓ JWT authentication complete
+✓ Rwandan phone validation working
+✓ Auto-increment IDs working
+✓ Cross-table auto-selection working
+✓ Sweet features implemented
+✓ Footer with animated emoji working
+
+====================================================================================================
+END OF MASTER PROMPT
+====================================================================================================
